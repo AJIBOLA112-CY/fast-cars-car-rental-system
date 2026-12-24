@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAST CARS | Booking Confirmation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">FAST<span>CARS</span></div>
+  <nav><a href="index.html">Home</a><a href="cars.html">Cars</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a href="login.html" class="login-btn">Login</a>
+</header>
+<main class="confirmation-page">
+  <section class="confirmation-intro">
+    <p class="details-label">FINAL STEP</p><h1>Review your booking.</h1>
+    <p>Make sure everything looks right before confirming your reservation.</p>
+  </section>
+  <section class="final-booking">
+    <div class="final-booking-details">
+      <p class="summary-label">BOOKING DETAILS</p><h2 id="finalVehicle">Selected Vehicle</h2>
+      <div class="final-detail-row"><span>Driver</span><strong id="finalCustomerName">—</strong></div>
+      <div class="final-detail-row"><span>Email</span><strong id="finalCustomerEmail">—</strong></div>
+      <div class="final-detail-row"><span>Pickup</span><strong id="finalPickup">—</strong></div>
+      <div class="final-detail-row"><span>Return</span><strong id="finalReturn">—</strong></div>
+      <div class="final-detail-row"><span>Pickup Date</span><strong id="finalPickupDate">—</strong></div>
+      <div class="final-detail-row"><span>Return Date</span><strong id="finalReturnDate">—</strong></div>
+      <div class="final-detail-row"><span>Duration</span><strong id="finalDays">0 Days</strong></div>
+    </div>
+    <div class="final-summary">
+      <p class="summary-label">PAYMENT SUMMARY</p>
+      <div class="final-price-row"><span>Rental</span><strong id="finalSubtotal">₦0</strong></div>
+      <div class="final-price-row"><span>Service Fee</span><strong id="finalServiceFee">₦0</strong></div>
+      <div class="final-summary-divider"></div>
+      <div class="final-total"><span>TOTAL</span><strong id="finalTotal">₦0</strong></div>
+      <button type="button" class="final-confirm-btn" id="finalConfirmButton">Confirm Booking <span>→</span></button>
+      <p class="final-note">By confirming this booking, you agree that the information provided is accurate.</p>
+      <p id="confirmationError" role="alert" hidden></p>
+    </div>
+  </section>
+</main>
+<footer><div class="logo">FAST<span>CARS</span></div><p>© 2026 FAST CARS. All rights reserved.</p></footer>
+<script>
+(() => {
+  const key = "fastCarsBooking";
+  const saved = sessionStorage.getItem(key);
+  if (!saved) { window.location.replace("cars.html"); return; }
+
+  let booking;
+  try { booking = JSON.parse(saved); }
+  catch (e) { sessionStorage.removeItem(key); window.location.replace("cars.html"); return; }
+  if (!booking || typeof booking !== "object") { window.location.replace("cars.html"); return; }
+
+  const put = (id, value, fallback = "—") => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value === undefined || value === null || value === "" ? fallback : String(value);
+  };
+  const money = value => "₦" + Number(value || 0).toLocaleString("en-NG", {maximumFractionDigits: 2});
+  const date = value => {
+    if (!value) return "—";
+    const parsed = new Date(value + "T00:00:00");
+    return Number.isNaN(parsed.getTime()) ? "—" : parsed.toLocaleDateString("en-GB", {day:"2-digit", month:"short", year:"numeric"});
+  };
+
+  put("finalVehicle", booking.vehicle, "Selected Vehicle");
+  put("finalCustomerName", booking.customerName);
+  put("finalCustomerEmail", booking.customerEmail);
+  put("finalPickup", booking.pickupLocation);
+  put("finalReturn", booking.returnLocation);
+  put("finalPickupDate", date(booking.pickupDate));
+  put("finalReturnDate", date(booking.returnDate));
+  const days = Number(booking.days ?? booking.rental_days ?? 0);
+  put("finalDays", `${days} ${days === 1 ? "Day" : "Days"}`);
+  put("finalSubtotal", money(booking.subtotal));
+  put("finalServiceFee", money(booking.serviceFee ?? booking.service_fee));
+  put("finalTotal", money(booking.total ?? booking.total_price));
+
+  const button = document.getElementById("finalConfirmButton");
+  if (button) button.addEventListener("click", () => {
+  const ref =
+    booking.bookingReference ||
+    booking.booking_reference ||
+    booking.reference ||
+    booking.booking_id;
+    if (ref) { booking.bookingReference = ref; sessionStorage.setItem(key, JSON.stringify(booking)); }
+    window.location.href = "booking-success.html";
+  });
+})();
+</script>
+<script src="navbar.js"></script>
+</body>
+</html>

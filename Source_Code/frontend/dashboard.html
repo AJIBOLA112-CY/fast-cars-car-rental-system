@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAST CARS | Dashboard</title><link rel="stylesheet" href="style.css">
+<style>.profile-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.profile-forms h3{margin:0 0 12px}#passwordForm{max-width:300px}</style>
+</head>
+<body>
+<header class="navbar" data-navbar-managed="true">
+  <div class="logo">FAST<span>CARS</span></div>
+  <nav id="mobileNav"><a href="index.html">Home</a>
+    <a href="cars.html">Cars</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a><a href="#" id="logoutButton">Logout</a></nav>
+  <a href="dashboard.html" class="login-btn">Dashboard</a>
+  <button class="mobile-menu-btn" type="button" aria-label="Open navigation" onclick="document.getElementById('mobileNav').classList.toggle('mobile-open')">☰</button>
+</header>
+<main class="dashboard-page"><section class="dashboard-container">
+  <div class="dashboard-heading"><div><p class="details-label">FAST CARS ACCOUNT</p><h1>Welcome back, <span id="dashboardName">Customer</span>.</h1><p>Manage your bookings and account from one place.</p></div><a href="cars.html" class="dashboard-book-btn">Book a Car <span>→</span></a></div>
+  <section class="dashboard-section">
+    <div class="section-heading"><div><p class="details-label">CURRENT RENTAL</p><h2>Latest Booking</h2></div><span class="booking-status" id="dashboardStatus">LOADING</span></div>
+    <div class="active-booking-card" id="activeBookingCard">
+      <div class="active-booking-main"><p class="summary-label">RESERVED VEHICLE</p><h3 id="dashboardVehicle">Loading your bookings…</h3><p id="dashboardReference" class="booking-reference"></p>
+        <div class="booking-route"><div><span>PICKUP</span><strong id="dashboardPickup">—</strong></div><div class="route-arrow">→</div><div><span>RETURN</span><strong id="dashboardReturn">—</strong></div></div><p id="dashboardDates"></p>
+      </div>
+      <div class="active-booking-summary"><div><span>DURATION</span><strong id="dashboardDays">—</strong></div><div><span>TOTAL</span><strong id="dashboardTotal">₦0</strong></div><a href="booking-success.html" class="view-booking-btn" id="viewBookingButton">View Latest Booking <span>→</span></a></div>
+    </div><p id="bookingLoadMessage" role="status"></p>
+  </section>
+  <section class="dashboard-section" id="bookingHistorySection"><div class="section-heading"><div><p class="details-label">YOUR ACCOUNT</p><h2>My Bookings</h2><p style="font-size:.85em;opacity:.6;margin:4px 0 0">Click any booking to view its details above.</p></div></div><div id="bookingHistoryList" class="booking-history-list"><p>Loading booking history…</p></div></section>
+  <section class="dashboard-section" id="profileSection">
+    <div class="section-heading"><div><p class="details-label">YOUR DETAILS</p><h2>Profile &amp; Password</h2></div></div>
+    <div class="profile-forms">
+      <form class="auth-form" id="profileForm" novalidate>
+        <h3>Update profile</h3>
+        <div class="auth-field"><label for="profileName">FULL NAME</label><input id="profileName" required maxlength="150" autocomplete="name"></div>
+        <div class="auth-field"><label for="profileEmail">EMAIL (cannot be changed)</label><input id="profileEmail" disabled></div>
+        <div class="auth-field"><label for="profilePhone">PHONE NUMBER</label><input id="profilePhone" required maxlength="30" autocomplete="tel"></div>
+        <button class="auth-submit-btn" type="submit">Save profile <span>→</span></button>
+        <p id="profileStatus" role="status" aria-live="polite"></p>
+      </form>
+      <form class="auth-form" id="passwordForm" novalidate>
+        <h3>Change password</h3>
+        <button class="auth-submit-btn" type="button" id="showPasswordFormBtn">Change password <span>→</span></button>
+        <div id="passwordFields" hidden>
+          <div class="auth-field"><label for="currentPassword">CURRENT PASSWORD</label><input id="currentPassword" type="password" required autocomplete="current-password"></div>
+          <div class="auth-field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" required minlength="8" autocomplete="new-password"></div>
+          <div class="auth-field"><label for="confirmPassword">CONFIRM NEW PASSWORD</label><input id="confirmPassword" type="password" required autocomplete="new-password"></div>
+          <button class="auth-submit-btn" type="button" id="savePasswordBtn">Save new password <span>→</span></button>
+        </div>
+        <p id="passwordStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <section class="dashboard-section"><div class="section-heading"><div><p class="details-label">ACCOUNT</p><h2>Account Overview</h2></div></div><div class="dashboard-grid">
+    <a href="#bookingHistorySection" class="dashboard-card"><span class="dashboard-card-number">01</span><h3>My Bookings</h3><p>View your rental history and current reservations.</p><span class="dashboard-card-arrow">→</span></a>
+    <a href="#" class="dashboard-card" id="profileCard"><span class="dashboard-card-number">02</span><h3>My Profile</h3><p>Update your details and password.</p><span class="dashboard-card-arrow">→</span></a>
+    <a href="cars.html" class="dashboard-card"><span class="dashboard-card-number">03</span><h3>Browse Cars</h3><p>Explore our premium rental vehicles.</p><span class="dashboard-card-arrow">→</span></a>
+  </div></section>
+</section></main>
+<footer><div class="logo">FAST<span>CARS</span></div><p>© 2026 FAST CARS. All rights reserved.</p></footer>
+<script>
+(() => {
+ const API="http://127.0.0.1:8001";
+ const put=(id,value,fallback="—")=>{const e=document.getElementById(id);if(e)e.textContent=value===undefined||value===null||value===""?fallback:String(value)};
+ const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{maximumFractionDigits:2});
+ const date=v=>{if(!v)return "—";const d=new Date(v+"T00:00:00");return Number.isNaN(d.getTime())?"—":d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})};
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function getJson(path,options={}){const r=await fetch(API+path,{credentials:"include",cache:"no-store",...options});let d={};try{d=await r.json()}catch(_){}if(!r.ok){const e=new Error(d.error||d.message||`Request failed (${r.status})`);e.status=r.status;throw e}return d}
+ async function protect(){const u=await getJson("/api/accounts/me/");put("dashboardName",u.full_name||u.email||"Customer","Customer");fillProfile(u);localStorage.setItem("fastCarsCurrentUser",JSON.stringify(u));localStorage.setItem("fastCarsLoggedIn","true")}
+ let allBookings=[];
+ function renderHistory(bs){const c=document.getElementById("bookingHistoryList");if(!c)return;if(!bs.length){c.innerHTML='<p>You have no bookings yet. <a href="cars.html">Browse cars to make your first booking.</a></p>';return}
+ c.innerHTML=bs.map((b,i)=>`<article class="dashboard-card booking-history-card" data-idx="${i}" data-id="${b.id||''}" style="cursor:pointer;transition:border-color .2s"><span class="dashboard-card-number">${esc(String(b.status||"pending").toUpperCase())}</span><h3>${esc(b.vehicle||"Vehicle")}</h3><p><strong>Booking ID:</strong> ${esc(b.reference||"Reference unavailable")}</p><p><strong>Pickup:</strong> ${esc(b.pickup_location||"—")} · ${esc(date(b.pickup_date))}</p><p><strong>Return:</strong> ${esc(b.return_location||"—")} · ${esc(date(b.return_date))}</p><p><strong>Duration:</strong> ${esc(b.rental_days??0)} days</p><p><strong>Total:</strong> ${esc(money(b.total_price))}</p><button type="button" class="delete-booking-btn" data-del-id="${b.id||''}" style="width:100%;margin-top:10px;padding:8px;border:1px solid #e5484d;border-radius:5px;background:transparent;color:#e5484d;font-size:11px;font-weight:700;cursor:pointer">Delete booking</button></article>`).join("");
+ c.querySelectorAll(".booking-history-card").forEach(card=>{card.addEventListener("click",()=>{const idx=Number(card.dataset.idx);renderLatest([allBookings[idx]]);c.querySelectorAll(".booking-history-card").forEach(x=>x.style.borderColor="");card.style.borderColor="#d8ff00";document.getElementById("activeBookingCard")?.scrollIntoView({behavior:"smooth",block:"nearest"});});});
+ c.querySelectorAll(".delete-booking-btn").forEach(btn=>{btn.addEventListener("click",async(e)=>{e.stopPropagation();const id=btn.dataset.delId;if(!id)return;if(!confirm("Delete this booking? This cannot be undone."))return;btn.disabled=true;btn.textContent="Deleting…";try{const csrf=await getJson("/api/accounts/csrf/");const r=await fetch(API+"/api/bookings/delete/"+id+"/",{method:"POST",credentials:"include",headers:{"X-CSRFToken":csrf.csrfToken}});if(!r.ok)throw new Error("Delete failed");await load();}catch(err){console.error(err);btn.disabled=false;btn.textContent="Delete booking";alert("Could not delete the booking. Please try again.");}});});}
+ function renderLatest(bs){const b=bs[0],button=document.getElementById("viewBookingButton");if(!b){put("dashboardStatus","NO BOOKINGS");put("dashboardVehicle","No bookings yet");put("dashboardReference","");put("dashboardPickup","—");put("dashboardReturn","—");put("dashboardDays","—");put("dashboardTotal","₦0");put("dashboardDates","");if(button)button.style.display="none";return}
+ const ref=b.reference||b.booking_reference||"";
+ put("dashboardStatus",String(b.status||"pending").toUpperCase());put("dashboardVehicle",b.vehicle);put("dashboardReference","Booking ID: "+(ref||"Unavailable"));put("dashboardPickup",b.pickup_location);put("dashboardReturn",b.return_location);
+ const days=Number(b.rental_days||0);put("dashboardDays",`${days} ${days===1?"Day":"Days"}`);put("dashboardTotal",money(b.total_price));put("dashboardDates",`${date(b.pickup_date)} – ${date(b.return_date)}`);
+ if(button){button.style.display="";button.onclick=()=>{sessionStorage.setItem("fastCarsBooking",JSON.stringify({bookingReference:ref,vehicle:b.vehicle,pickupLocation:b.pickup_location,returnLocation:b.return_location,pickupDate:b.pickup_date,returnDate:b.return_date,days,subtotal:Number(b.subtotal||b.total_price||0),serviceFee:Number(b.service_fee||0),total:Number(b.total_price||0),customerName:document.getElementById("dashboardName")?.textContent||""}));};}
+ }
+ async function load(){const msg=document.getElementById("bookingLoadMessage");try{const d=await getJson("/api/bookings/mine/");const bs=Array.isArray(d.bookings)?d.bookings:[];allBookings=bs;renderLatest(bs);renderHistory(bs);put("bookingLoadMessage",bs.length?`${bs.length} booking${bs.length===1?"":"s"} loaded from your account.`:"");if(bs.length){const first=c=>{c.style.borderColor="#d8ff00";};first(document.querySelector(".booking-history-card"));}}catch(e){if(e.status===401){localStorage.removeItem("fastCarsLoggedIn");localStorage.removeItem("fastCarsCurrentUser");location.replace("login.html");return}console.error(e);if(msg)msg.textContent="Couldn't load bookings. Check that Django is running, then refresh.";const list=document.getElementById("bookingHistoryList");if(list)list.innerHTML="<p>Booking history is temporarily unavailable.</p>"}}
+ document.getElementById("logoutButton")?.addEventListener("click",async e=>{e.preventDefault();try{const csrf=await getJson("/api/accounts/csrf/");const r=await fetch(API+"/api/accounts/logout/",{method:"POST",credentials:"include",headers:{"X-CSRFToken":csrf.csrfToken}});if(!r.ok)throw new Error("Logout failed");localStorage.removeItem("fastCarsLoggedIn");localStorage.removeItem("fastCarsCurrentUser");location.replace("login.html")}catch(err){console.error(err);alert("Could not log out. Check that Django is running and try again.")}});
+ document.getElementById("profileCard")?.addEventListener("click",e=>{e.preventDefault();document.getElementById("profileSection")?.scrollIntoView({behavior:"smooth"})});
+ // ---- Profile + password forms (talk to /api/accounts/profile/ and /password/change/) ----
+ async function postJson(path,body){const csrf=await getJson("/api/accounts/csrf/");return getJson(path,{method:"POST",headers:{"Content-Type":"application/json","X-CSRFToken":csrf.csrfToken},body:JSON.stringify(body)})}
+ function say(id,msg,ok){const e=document.getElementById(id);if(e){e.textContent=msg;e.style.color=ok?"#3ba55d":"#e5484d"}}
+ function fillProfile(u){const n=document.getElementById("profileName"),m=document.getElementById("profileEmail"),p=document.getElementById("profilePhone");if(n)n.value=u.full_name||"";if(m)m.value=u.email||"";if(p)p.value=u.phone||""}
+ document.getElementById("profileForm")?.addEventListener("submit",async e=>{e.preventDefault();const btn=e.target.querySelector("button");btn.disabled=true;say("profileStatus","Saving…",true);
+  try{const r=await postJson("/api/accounts/profile/",{full_name:document.getElementById("profileName").value,phone:document.getElementById("profilePhone").value});
+   fillProfile(r.user);put("dashboardName",r.user.full_name,"Customer");localStorage.setItem("fastCarsCurrentUser",JSON.stringify(r.user));say("profileStatus",r.message,true)}
+  catch(err){say("profileStatus",err.message,false)}finally{btn.disabled=false}});
+ // Show/hide password change form
+ document.getElementById("showPasswordFormBtn")?.addEventListener("click",function(){
+  const fields=document.getElementById("passwordFields"),btn=document.getElementById("showPasswordFormBtn");
+  if(fields){fields.hidden=!fields.hidden;btn.textContent=(fields.hidden?"Change password":"Cancel")+" →";}
+  if(fields&&fields.hidden){document.getElementById("passwordForm").reset();say("passwordStatus","",true);}
+ });
+ // Simple direct password change — no OTP needed
+ document.getElementById("savePasswordBtn")?.addEventListener("click",async()=>{
+  const cur=document.getElementById("currentPassword").value;
+  const nw=document.getElementById("newPassword").value;
+  const cf=document.getElementById("confirmPassword").value;
+  if(!cur){say("passwordStatus","Please enter your current password.",false);return;}
+  if(nw.length<8){say("passwordStatus","New password must be at least 8 characters.",false);return;}
+  if(nw!==cf){say("passwordStatus","The new passwords do not match.",false);return;}
+  if(cur===nw){say("passwordStatus","New password must be different from the current one.",false);return;}
+  const btn=document.getElementById("savePasswordBtn");btn.disabled=true;say("passwordStatus","Saving…",true);
+  try{
+   const r=await postJson("/api/accounts/password/change/",{current_password:cur,new_password:nw});
+   document.getElementById("passwordForm").reset();
+   document.getElementById("passwordFields").hidden=true;
+   document.getElementById("showPasswordFormBtn").textContent="Change password →";
+   say("passwordStatus",r.message,true);
+  }catch(err){say("passwordStatus",err.message,false);}finally{btn.disabled=false;}
+ });
+ (async()=>{try{await protect();await load();if(sessionStorage.getItem("fastCarsBookingSuccess")){sessionStorage.removeItem("fastCarsBookingSuccess");const m=document.getElementById("bookingLoadMessage");if(m){m.textContent="✓ Booking confirmed! Your new booking appears above.";m.style.color="#3ba55d";}}}catch(e){console.error(e);location.replace("login.html")}})();
+})();
+</script><script src="navbar.js"></script></body></html>

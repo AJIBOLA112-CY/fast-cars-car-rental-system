@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAST CARS | Browse Cars</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Cars page styles are intentionally scoped so other pages are unaffected. */
+    .cars-page, .cars-page * { box-sizing: border-box; }
+    .cars-page { width: 100%; max-width: 1320px; margin: 0 auto; padding: 58px 28px 80px; color: #fff; }
+    .cars-heading { text-align: center; max-width: 760px; margin: 0 auto 38px; }
+    .cars-heading .eyebrow { color: #d8ff00; font-size: 11px; font-weight: 800; letter-spacing: 3px; margin: 0 0 16px; }
+    .cars-heading h1 { font-size: clamp(42px, 6vw, 74px); line-height: 1; letter-spacing: -2px; margin: 0 0 18px; }
+    .cars-heading h1 span { display: block; color: #d8ff00; }
+    .cars-intro { color: #aaa; max-width: 540px; margin: 0 auto; font-size: 15px; line-height: 1.7; }
+
+    .cars-page .car-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 26px; padding: 24px; margin: 0 0 34px; background: #111; border: 1px solid #292929; border-radius: 10px; }
+    .cars-page .search-box { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 54px; margin: 0; padding: 0 15px; background: #191919; border: 1px solid #333; border-radius: 6px; }
+    .cars-page .search-icon { position: static; flex: 0 0 auto; color: #d8ff00; font-size: 24px; line-height: 1; }
+    .cars-page #carSearch { width: 100%; min-width: 0; height: 52px; padding: 0; border: 0; outline: 0; background: transparent; color: #fff; font: inherit; font-size: 14px; box-shadow: none; }
+    .cars-page #carSearch::placeholder { color: #777; }
+    .cars-page .filter-group { min-width: 0; margin: 0; }
+    .cars-page .filter-group > label, .cars-page .price-header label { display: block; margin: 0 0 12px; color: #999; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+    .cars-page #brandFilter { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid #383838; border-radius: 5px; background: #171717; color: #ddd; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cars-page #brandFilter:focus { outline: 0; border-color: #d8ff00; }
+    .cars-page .filter-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .cars-page .filter-btn { width: 100%; min-width: 0; min-height: 42px; padding: 9px 8px; border: 1px solid #383838; border-radius: 5px; background: #171717; color: #ddd; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cars-page .filter-btn:hover, .cars-page .filter-btn.active { background: #d8ff00; border-color: #d8ff00; color: #090909; }
+    .cars-page .price-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cars-page .price-header label { margin: 0; }
+    .cars-page #priceValue { color: #d8ff00; font-size: 12px; font-weight: 800; }
+    .cars-page .price-sliders { display: grid; gap: 14px; padding: 5px 0; }
+    .cars-page .price-sliders input { display: block; width: 100%; margin: 0; accent-color: #d8ff00; cursor: pointer; }
+    .cars-page .filter-search-btn, .cars-page .clear-filters { width: 100%; min-height: 44px; margin: 0; padding: 11px 14px; border: 1px solid #383838; border-radius: 5px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .cars-page .filter-search-btn { background: #d8ff00; border-color: #d8ff00; color: #080808; }
+    .cars-page .filter-search-btn:hover { background: #efff70; }
+    .cars-page .clear-filters { background: #171717; color: #ddd; }
+    .cars-page .clear-filters:hover { border-color: #d8ff00; color: #d8ff00; }
+    .cars-page .results-header { margin: 0 0 18px; color: #aaa; font-size: 13px; }
+    .cars-page #resultsCount { color: #d8ff00; font-weight: 800; }
+    .cars-page #carsCollection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; width: 100%; }
+    .cars-page #carsCollection > .car-card { display: flex; flex-direction: column; min-width: 0; width: 100%; margin: 0; overflow: hidden; background: #141414; border: 1px solid #292929; border-radius: 8px; }
+    .cars-page #carsCollection > .car-card:hover { border-color: #d8ff00; }
+    .cars-page #carsCollection .car-image { position: relative; flex: 0 0 auto; width: 100%; height: 220px; margin: 0; overflow: hidden; background: #202020; }
+    .cars-page #carsCollection .car-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cars-page #carsCollection .car-tag { position: absolute; top: 12px; right: 12px; padding: 5px 9px; border: 1px solid #d8ff00; border-radius: 20px; background: rgba(8,8,8,.88); color: #d8ff00; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+    .cars-page #carsCollection .car-info { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 18px; }
+    .cars-page #carsCollection .car-info h3 { margin: 0; color: #fff; font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+    .cars-page #carsCollection .car-specs { margin: 9px 0 20px; color: #999; font-size: 12px; }
+    .cars-page #carsCollection .car-specs span { margin: 0 5px; color: #666; }
+    .cars-page #carsCollection .car-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+    .cars-page #carsCollection .car-bottom strong { color: #d8ff00; font-size: 16px; white-space: nowrap; }
+    .cars-page #carsCollection .car-bottom strong span { color: #888; font-size: 10px; font-weight: 400; }
+    .cars-page #carsCollection .car-bottom a { display: inline-block; padding: 9px 10px; border: 1px solid #444; border-radius: 4px; color: #fff; text-decoration: none; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .cars-page #carsCollection .car-bottom a:hover { border-color: #d8ff00; background: #d8ff00; color: #080808; }
+    .cars-page .no-results { display: none; padding: 45px 18px; text-align: center; color: #aaa; border: 1px solid #292929; background: #111; }
+    .cars-page .no-results h3 { margin: 0 0 8px; color: #fff; }
+    .cars-page .no-results p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .cars-page #carsCollection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .cars-page #carsCollection .car-image { height: 200px; }
+      .cars-page .car-filters { gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      .cars-page { padding: 36px 14px 55px; }
+      .cars-heading { margin-bottom: 26px; }
+      .cars-heading .eyebrow { font-size: 10px; letter-spacing: 2.5px; }
+      .cars-heading h1 { font-size: clamp(38px, 10vw, 52px); letter-spacing: -1px; }
+      .cars-intro { font-size: 13px; }
+      .cars-page .car-filters { grid-template-columns: minmax(0, 1fr); gap: 19px; padding: 15px; margin-bottom: 28px; }
+      .cars-page .search-box { grid-column: auto; min-height: 50px; padding: 0 11px; }
+      .cars-page #carSearch { height: 48px; font-size: 12px; }
+      .cars-page .filter-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cars-page .filter-search-btn, .cars-page .clear-filters { grid-column: auto; }
+      .cars-page #carsCollection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cars-page #carsCollection .car-image { height: 125px; }
+      .cars-page #carsCollection .car-tag { top: 6px; right: 6px; padding: 4px 6px; font-size: 7px; }
+      .cars-page #carsCollection .car-info { padding: 10px; }
+      .cars-page #carsCollection .car-info h3 { font-size: 14px; }
+      .cars-page #carsCollection .car-specs { margin: 6px 0 12px; font-size: 10px; }
+      .cars-page #carsCollection .car-bottom { flex-direction: column; align-items: stretch; gap: 8px; }
+      .cars-page #carsCollection .car-bottom strong { font-size: 12px; }
+      .cars-page #carsCollection .car-bottom strong span { font-size: 9px; }
+      .cars-page #carsCollection .car-bottom a { text-align: center; padding: 8px 6px; font-size: 10px; }
+    }
+    @media (max-width: 350px) {
+      .cars-page #carsCollection { grid-template-columns: 1fr; }
+      .cars-page #carsCollection .car-image { height: 190px; }
+    }
+  .cars-page .cars-heading {
+    display: block;
+    text-align: center;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto 38px;
+    padding: 0;
+    position: static;
+    overflow: visible;
+}
+
+.cars-page .cars-heading .eyebrow {
+    display: block;
+    margin: 0 0 16px;
+    color: #d8ff00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.cars-page .cars-heading h1 {
+    display: block;
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: clamp(42px, 6vw, 74px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.cars-page .cars-heading h1 span {
+    display: block;
+    color: #d8ff00;
+}
+
+.cars-page .cars-heading .cars-intro {
+    display: block;
+    max-width: 540px;
+    margin: 0 auto;
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .cars-page .cars-heading {
+        margin-bottom: 26px;
+    }
+
+    .cars-page .cars-heading h1 {
+        font-size: clamp(38px, 10vw, 52px);
+        letter-spacing: -1px;
+    }
+
+    .cars-page .cars-heading .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+    }
+
+    .cars-page .cars-heading .cars-intro {
+        font-size: 13px;
+    }
+}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">FAST<span>CARS</span></div>
+    <nav id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="cars.html" class="active">Cars</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="cars-page">
+    <section class="cars-heading">
+      <p class="eyebrow">OUR COLLECTION</p>
+      <h1>Find Your <span>Perfect Ride.</span></h1>
+      <p class="cars-intro">Explore our premium collection of vehicles and find the perfect car for your journey.</p>
+    </section>
+
+    <section class="car-filters" aria-label="Search and filter vehicles">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">&#8981;</span>
+        <input type="text" id="carSearch" placeholder="Search by car name, brand or model..." aria-label="Search by car name, brand or model">
+      </div>
+      <div class="filter-group">
+        <label>BRAND</label>
+        <select id="brandFilter" aria-label="Filter by brand">
+          <option value="all">All Brands</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>VEHICLE TYPE</label>
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn active" data-type="all">All</button>
+          <button type="button" class="filter-btn" data-type="sedan">Sedan</button>
+          <button type="button" class="filter-btn" data-type="suv">SUV</button>
+          <button type="button" class="filter-btn" data-type="sports">Sports</button>
+          <button type="button" class="filter-btn" data-type="luxury">Luxury</button>
+        </div>
+      </div>
+      <div class="filter-group price-filter">
+        <div class="price-header">
+          <label>PRICE RANGE</label>
+          <span id="priceValue">&#8358;50,000 - &#8358;250,000</span>
+        </div>
+        <div class="price-sliders">
+          <input type="range" id="minPrice" min="50000" max="250000" step="10000" value="50000" aria-label="Minimum price">
+          <input type="range" id="maxPrice" min="50000" max="250000" step="10000" value="250000" aria-label="Maximum price">
+        </div>
+      </div>
+      <button type="button" class="filter-search-btn" id="filterSearchBtn">Search Cars &rarr;</button>
+      <button type="button" class="clear-filters" id="clearFilters">Clear Filters</button>
+    </section>
+
+    <section class="cars-results" aria-label="Available vehicles">
+      <div class="results-header"><p><span id="resultsCount">0</span> vehicles available</p></div>
+      <div class="cars-collection" id="carsCollection">
+        <p style="text-align:center;padding:40px;color:#888">Loading vehicles…</p>
+      </div>
+      <div class="no-results" id="noResults"><h3>No vehicles found</h3><p>Try changing your search or filters.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">FAST<span>CARS</span></div>
+    <p>&copy; 2026 FAST CARS. All rights reserved.</p>
+  </footer>
+ <script src="script.js"></script>
+<script src="navbar.js"></script>
+<script src="vehicles-api.js"></script>
+</body>
+</html>

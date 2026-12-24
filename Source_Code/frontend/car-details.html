@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FAST CARS | Vehicle Details</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            FAST<span>CARS</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="#">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+       <a href="login.html" class="login-btn" id="carDetailsLogin">
+    Login
+</a>
+
+    </header>
+
+
+
+    <!-- Vehicle Details -->
+    <main class="details-page">
+
+        <a
+            href="index.html"
+            class="back-link"
+        >
+            ← Back to Home
+        </a>
+
+
+        <section class="vehicle-details">
+
+
+            <!-- Vehicle Image -->
+            <div class="details-image">
+
+                <img
+                    id="vehicleImage"
+                    src="images/car1.jpg"
+                    alt="Vehicle"
+                >
+
+            </div>
+
+
+
+            <!-- Vehicle Information -->
+            <div class="details-content">
+
+                <p class="details-label">
+                    PREMIUM VEHICLE
+                </p>
+
+
+                <h1 id="vehicleName">
+                    Premium Sedan
+                </h1>
+
+
+                <p
+                    id="vehicleDescription"
+                    class="details-description"
+                >
+                    Experience a smooth and comfortable
+                    driving experience with one of our
+                    premium rental vehicles.
+                </p>
+
+
+
+                <!-- Vehicle Specifications -->
+
+                <div class="vehicle-specs">
+
+                    <div class="spec-box">
+
+                        <span>TRANSMISSION</span>
+
+                        <strong id="vehicleTransmission">
+                            Automatic
+                        </strong>
+
+                    </div>
+
+
+                    <div class="spec-box">
+
+                        <span>SEATS</span>
+
+                        <strong id="vehicleSeats">
+                            5 Seats
+                        </strong>
+
+                    </div>
+
+
+                    <div class="spec-box">
+
+                        <span>FUEL</span>
+
+                        <strong id="vehicleFuel">
+                            Petrol
+                        </strong>
+
+                    </div>
+
+
+                    <div class="spec-box">
+
+                        <span>TYPE</span>
+
+                        <strong id="vehicleType">
+                            Sedan
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Price -->
+
+                <div class="details-price">
+
+                    <div>
+
+                        <span>Rental Price</span>
+
+                        <strong id="vehiclePrice">
+                            ₦50,000
+                        </strong>
+
+                        <small>/ day</small>
+
+                    </div>
+
+
+                   <a
+    href="#booking"
+    class="book-btn"
+    id="bookButton"
+>
+    Book This Car →
+</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    <!-- =========================================
+     BOOKING SECTION
+========================================= -->
+
+<section class="booking-section" id="booking">
+
+    <div class="booking-heading">
+
+        <p class="details-label">
+            YOUR JOURNEY
+        </p>
+
+        <h2>
+            Make it yours.
+        </h2>
+
+        <p>
+            Choose your pickup and return details
+            to calculate your rental instantly.
+        </p>
+
+    </div>
+
+
+    <div class="booking-layout">
+
+
+        <!-- =========================
+             BOOKING FORM
+        ========================== -->
+
+        <div class="booking-form">
+
+
+            <!-- Pickup Location -->
+
+            <div class="booking-field">
+
+                <label for="pickupLocation">
+                    PICKUP LOCATION
+                </label>
+
+                <select id="pickupLocation">
+
+                    <option value="Lagos" selected>
+                        Lagos
+                    </option>
+
+                    <option value="Abuja">
+                        Abuja
+                    </option>
+
+                    <option value="Port Harcourt">
+                        Port Harcourt
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Return Location -->
+
+            <div class="booking-field">
+
+                <label for="returnLocation">
+                    RETURN LOCATION
+                </label>
+
+                <select id="returnLocation">
+
+                    <option value="Lagos" selected>
+                        Lagos
+                    </option>
+
+                    <option value="Abuja">
+                        Abuja
+                    </option>
+
+                    <option value="Port Harcourt">
+                        Port Harcourt
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Pickup Date -->
+
+            <div class="booking-field">
+
+                <label for="pickupDate">
+                    PICKUP DATE
+                </label>
+
+                <input
+                    type="date"
+                    id="pickupDate"
+                >
+
+            </div>
+
+
+
+            <!-- Return Date -->
+
+            <div class="booking-field">
+
+                <label for="returnDate">
+                    RETURN DATE
+                </label>
+
+                <input
+                    type="date"
+                    id="returnDate"
+                >
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             RENTAL SUMMARY
+        ========================== -->
+
+        <div class="booking-summary">
+
+            <p class="summary-label">
+                RENTAL SUMMARY
+            </p>
+
+
+            <h3 id="summaryVehicle">
+                Selected Vehicle
+            </h3>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Rental Price
+                </span>
+
+                <strong id="summaryDailyPrice">
+                    ₦0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Rental Duration
+                </span>
+
+                <strong id="summaryDays">
+                    0 Days
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="summarySubtotal">
+                    ₦0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Service Fee
+                </span>
+
+                <strong id="summaryServiceFee">
+                    ₦0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-divider"></div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    TOTAL
+                </span>
+
+                <strong id="summaryTotal">
+                    ₦0
+                </strong>
+
+            </div>
+
+<button
+    type="button"
+    class="final-book-btn"
+    id="finalBookButton"
+>
+    Continue to Confirmation
+    <span>→</span>
+</button>
+
+
+            <p class="booking-note">
+                Your final booking will be confirmed
+                after your details are submitted.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+        <!-- =========================================
+     CUSTOMER DETAILS
+========================================= -->
+
+<section class="customer-section" id="customerDetails">
+
+    <div class="customer-heading">
+
+        <p class="details-label">
+            DRIVER DETAILS
+        </p>
+
+        <h2>
+            Tell us about you.
+        </h2>
+
+        <p>
+            Enter your details so we can prepare
+            your booking for confirmation.
+        </p>
+
+    </div>
+
+
+    <div class="customer-layout">
+
+        <!-- CUSTOMER FORM -->
+
+        <div class="customer-form">
+
+            <div class="customer-field">
+
+                <label for="customerName">
+                    FULL NAME
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                >
+
+            </div>
+
+
+            <div class="customer-field">
+
+                <label for="customerEmail">
+                    EMAIL ADDRESS
+                </label>
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+
+            <div class="customer-field">
+
+                <label for="customerPhone">
+                    PHONE NUMBER
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="+234 800 000 0000"
+                >
+
+            </div>
+
+
+            <div class="customer-field">
+
+                <label for="customerLicense">
+                    DRIVER'S LICENSE NUMBER
+                </label>
+
+                <input
+                    type="text"
+                    id="customerLicense"
+                    placeholder="Enter license number"
+                >
+
+            </div>
+
+
+            <div class="customer-field customer-message">
+
+                <label for="customerMessage">
+                    SPECIAL REQUEST
+                </label>
+
+                <textarea
+                    id="customerMessage"
+                    placeholder="Anything we should know about your booking?"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOKING CONFIRMATION PREVIEW -->
+
+        <div class="confirmation-card">
+
+            <p class="summary-label">
+                BOOKING PREVIEW
+            </p>
+
+            <h3 id="confirmationVehicle">
+                Selected Vehicle
+            </h3>
+
+
+            <div class="confirmation-row">
+
+                <span>
+                    Pickup
+                </span>
+
+                <strong id="confirmationPickup">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="confirmation-row">
+
+                <span>
+                    Return
+                </span>
+
+                <strong id="confirmationReturn">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="confirmation-row">
+
+                <span>
+                    Duration
+                </span>
+
+                <strong id="confirmationDays">
+                    0 Days
+                </strong>
+
+            </div>
+
+
+            <div class="confirmation-divider"></div>
+
+
+            <div class="confirmation-total">
+
+                <span>
+                    ESTIMATED TOTAL
+                </span>
+
+                <strong id="confirmationTotal">
+                    ₦0
+                </strong>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="confirm-booking-btn"
+                id="confirmBookingButton"
+            >
+                Continue to Confirmation
+
+                <span>→</span>
+
+            </button>
+
+
+            <p class="confirmation-note">
+                By continuing, you confirm that the
+                information provided is accurate.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+    
+
+
+        <!-- Vehicle Features -->
+
+        <section class="vehicle-features">
+                  
+    
+            <p class="details-label">
+                VEHICLE FEATURES
+            </p>
+
+            <h2>
+                Everything you need for the road.
+            </h2>
+
+
+            <div class="feature-grid">
+
+                <div class="detail-feature">
+                    <span>01</span>
+                    <h3>Comfortable Interior</h3>
+                    <p>
+                        Designed to provide a comfortable
+                        experience throughout your journey.
+                    </p>
+                </div>
+
+
+                <div class="detail-feature">
+                    <span>02</span>
+                    <h3>Automatic Transmission</h3>
+                    <p>
+                        Enjoy an easy and smooth driving
+                        experience.
+                    </p>
+                </div>
+
+
+                <div class="detail-feature">
+                    <span>03</span>
+                    <h3>Well Maintained</h3>
+                    <p>
+                        Our vehicles are maintained and
+                        prepared before every rental.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="logo">
+            FAST<span>CARS</span>
+        </div>
+
+        <p>
+            © 2026 FAST CARS. All rights reserved.
+        </p>
+
+    </footer>
+
+
+
+<!-- =========================================
+     FAST CARS — CUSTOM ALERT
+========================================= -->
+
+<div class="custom-alert-overlay" id="customAlert">
+
+    <div class="custom-alert">
+
+        <div class="alert-icon">
+            !
+        </div>
+
+        <div class="alert-content">
+
+            <p class="alert-label">
+                BOOKING NOTICE
+            </p>
+
+            <h3 id="alertTitle">
+                Check your details
+            </h3>
+
+            <p id="alertMessage">
+                Please check the information
+                you entered.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="alert-close"
+            id="alertClose"
+        >
+            ×
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+/* ============================================================
+   FAST CARS — car-details.html  (self-contained booking script)
+   No dependency on script.js for the booking flow.
+============================================================ */
+const API = "http://127.0.0.1:8001";
+let currentVehicle = null;   // set after the vehicle loads
+
+/* ---- helpers ---- */
+function esc(v){ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function money(v){ return "₦"+Number(v||0).toLocaleString("en-NG",{maximumFractionDigits:2}); }
+function showAlert(title, msg){
+  const o=document.getElementById("customAlert"),t=document.getElementById("alertTitle"),m=document.getElementById("alertMessage");
+  if(t)t.textContent=title; if(m)m.textContent=msg; if(o)o.classList.add("active");
+}
+document.getElementById("alertClose")?.addEventListener("click",()=>document.getElementById("customAlert")?.classList.remove("active"));
+document.getElementById("customAlert")?.addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove("active");});
+
+async function getCsrf(){
+  const r = await fetch(`${API}/api/accounts/csrf/`,{credentials:"include",cache:"no-store"});
+  return (await r.json()).csrfToken;
+}
+
+/* ---- load vehicle from API ---- */
+async function loadVehicle(){
+  const id = new URLSearchParams(window.location.search).get("vehicleId");
+  if(!id){ showAlert("No vehicle selected","Please go back and select a car."); return; }
+  try {
+    const r = await fetch(`${API}/api/vehicles/`,{cache:"no-store"});
+    const data = await r.json();
+    const v = (data.vehicles||[]).find(x=>String(x.id)===String(id));
+    if(!v){ showAlert("Vehicle not found","This car is no longer available. Please go back and choose another."); return; }
+    currentVehicle = v;
+    /* populate page */
+    document.getElementById("vehicleName").textContent       = v.name;
+    document.getElementById("vehicleDescription").textContent= v.description||"Contact us for more details.";
+    document.getElementById("vehiclePrice").textContent      = money(v.price_per_day);
+    document.getElementById("vehicleImage").src              = v.image_url||"images/car1.jpg";
+    document.getElementById("vehicleImage").alt              = v.name;
+    document.getElementById("vehicleTransmission").textContent = v.transmission||"Automatic";
+    document.getElementById("vehicleSeats").textContent      = (v.seats||5)+" Seats";
+    document.getElementById("vehicleFuel").textContent       = v.fuel_type||"Petrol";
+    document.getElementById("vehicleType").textContent       = v.vehicle_type||"Sedan";
+    document.getElementById("summaryVehicle").textContent    = v.name;
+    document.getElementById("summaryDailyPrice").textContent = money(v.price_per_day);
+    const cv = document.getElementById("confirmationVehicle");
+    if(cv) cv.textContent = v.name;
+    /* set min dates */
+    const today = new Date().toISOString().split("T")[0];
+    const tomorrow = new Date(Date.now()+86400000).toISOString().split("T")[0];
+    const pd = document.getElementById("pickupDate");
+    const rd = document.getElementById("returnDate");
+    if(pd){ pd.min=today; if(!pd.value) pd.value=tomorrow; }
+    if(rd){ rd.min=tomorrow; if(!rd.value) rd.value=new Date(Date.now()+2*86400000).toISOString().split("T")[0]; }
+    updateSummary();
+  } catch(e){ console.error(e); showAlert("Connection error","Could not load vehicle. Make sure the backend is running on port 8001."); }
+}
+
+/* ---- update rental summary as dates change ---- */
+function updateSummary(){
+  if(!currentVehicle) return;
+  const pd=document.getElementById("pickupDate")?.value;
+  const rd=document.getElementById("returnDate")?.value;
+  if(!pd||!rd) return;
+  const days = Math.round((new Date(rd)-new Date(pd))/(1000*60*60*24));
+  if(days<=0) return;
+  const price   = Number(currentVehicle.price_per_day);
+  const sub     = price*days;
+  const fee     = sub*0.05;
+  const total   = sub+fee;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set("summaryDays",      days+" Day"+(days===1?"":"s"));
+  set("summarySubtotal",  money(sub));
+  set("summaryServiceFee",money(fee));
+  set("summaryTotal",     money(total));
+  set("confirmationDays", days+" Day"+(days===1?"":"s"));
+  set("confirmationTotal",money(total));
+  set("confirmationPickup",document.getElementById("pickupLocation")?.value||"—");
+  set("confirmationReturn",document.getElementById("returnLocation")?.value||"—");
+}
+["pickupDate","returnDate","pickupLocation","returnLocation"].forEach(id=>{
+  document.getElementById(id)?.addEventListener("change",updateSummary);
+});
+
+/* ---- autofill customer details from session ---- */
+async function autofillCustomer(){
+  try {
+    const r = await fetch(`${API}/api/accounts/me/`,{credentials:"include",cache:"no-store"});
+    if(!r.ok) return;  /* not logged in — fields stay editable */
+    const u = await r.json();
+    const n=document.getElementById("customerName");
+    const em=document.getElementById("customerEmail");
+    const ph=document.getElementById("customerPhone");
+    if(n && u.full_name){ n.value=u.full_name; n.readOnly=true; }
+    if(em && u.email)   { em.value=u.email;    em.readOnly=true; }
+    if(ph && u.phone)   { ph.value=u.phone;    ph.readOnly=true; }
+  } catch(e){ /* ignore */ }
+}
+
+/* ---- the actual booking call ---- */
+async function submitBooking(){
+  if(!currentVehicle){ showAlert("No vehicle","Please refresh the page."); return; }
+
+  /* check login */
+  const meRes = await fetch(`${API}/api/accounts/me/`,{credentials:"include",cache:"no-store"});
+  if(!meRes.ok){
+    sessionStorage.setItem("fastCarsReturnTo","car-details.html"+window.location.search);
+    showAlert("Login required","You need to be logged in to book a car. Redirecting to login...");
+    setTimeout(()=>{ window.location.href="login.html"; },1500);
+    return;
+  }
+
+  const pd  = document.getElementById("pickupDate")?.value;
+  const rd  = document.getElementById("returnDate")?.value;
+  const pl  = document.getElementById("pickupLocation")?.value;
+  const rl  = document.getElementById("returnLocation")?.value;
+  const nm  = document.getElementById("customerName")?.value.trim();
+  const ph  = document.getElementById("customerPhone")?.value.trim();
+
+  if(!pd||!rd)   { showAlert("Dates required","Please select a pickup and return date."); return; }
+  if(!pl||!rl)   { showAlert("Locations required","Please select pickup and return locations."); return; }
+  if(!nm||!ph)   { showAlert("Details required","Please enter your name and phone number."); return; }
+
+  const days = Math.round((new Date(rd)-new Date(pd))/(1000*60*60*24));
+  if(days<=0){ showAlert("Invalid dates","Return date must be after pickup date."); return; }
+  if(new Date(pd)<new Date(new Date().toISOString().split("T")[0])){ showAlert("Invalid date","Pickup date cannot be in the past."); return; }
+
+  const btn = document.getElementById("confirmBookingButton");
+  if(btn){ btn.disabled=true; btn.textContent="Booking..."; }
+
+  try {
+    const csrf = await getCsrf();
+    const res  = await fetch(`${API}/api/bookings/`,{
+      method:"POST", credentials:"include",
+      headers:{"Content-Type":"application/json","X-CSRFToken":csrf},
+      body:JSON.stringify({
+        vehicle_id:     currentVehicle.id,
+        vehicle:        currentVehicle.name,
+        customer_name:  nm,
+        customer_phone: ph,
+        pickup_location:pl,
+        return_location:rl,
+        pickup_date:    pd,
+        return_date:    rd
+      })
+    });
+    const data = await res.json();
+    if(!res.ok){ showAlert("Booking failed", data.error||"Could not save booking. Please try again."); return; }
+    /* success — go to dashboard immediately */
+    sessionStorage.setItem("fastCarsBookingSuccess","1");
+    window.location.href = "dashboard.html";
+  } catch(e){
+    console.error(e);
+    showAlert("Connection error","Could not reach the server. Please make sure the backend is running.");
+  } finally {
+    if(btn){ btn.disabled=false; btn.textContent="Continue to Confirmation →"; }
+  }
+}
+
+/* wire both booking buttons to the same function */
+document.getElementById("confirmBookingButton")?.addEventListener("click", submitBooking);
+document.getElementById("finalBookButton")?.addEventListener("click", ()=>{
+  document.getElementById("customerDetails")?.scrollIntoView({behavior:"smooth"});
+});
+
+/* initialise */
+document.addEventListener("DOMContentLoaded",()=>{ loadVehicle(); autofillCustomer(); });
+</script>
+
+    <script src="navbar.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAST CARS | Car Rental</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+   <header class="navbar">
+
+    <div class="logo">
+        FAST<span>CARS</span>
+    </div>
+
+   <nav id="mobileNav">
+
+    <a href="index.html">Home</a>
+
+    <!-- <a href="cars.html">Cars</a> -->
+     <!-- <a href="testimonials.html">Testimonials</a> -->
+
+    <a href="about.html">About</a>
+
+    <a href="contact.html">Contact</a>
+
+</nav>
+    <a href="login.html" class="login-btn">
+    Login
+</a>
+
+    <button
+    class="mobile-menu-btn"
+    type="button"
+    aria-label="Open navigation"
+    onclick="document.getElementById('mobileNav').classList.toggle('mobile-open')"
+>
+    ☰
+</button>
+
+</header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-small-text">
+                    PREMIUM CAR RENTAL
+                </p>
+
+                <h1>
+                    Find Your
+                    <span>Perfect Ride.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover premium vehicles and enjoy a simple,
+                    reliable and convenient car rental experience.
+                </p>
+
+             <div class="hero-buttons">
+
+    <a href="cars.html" class="primary-btn">
+        Browse Cars
+    </a>
+
+    <a href="about.html" class="secondary-btn">
+        Learn More
+    </a>
+
+</div>
+
+            </div>
+
+
+          <!-- Hero vehicle slideshow -->
+<div class="hero-car">
+
+    <!-- Vehicle images -->
+    <div class="hero-slider">
+
+        <img
+            src="images/car1.jpg"
+            alt="Premium rental car"
+            class="hero-slide active"
+        >
+
+        <img
+            src="images/car2.jpg"
+            alt="Luxury SUV rental"
+            class="hero-slide"
+        >
+
+        <img
+            src="images/car3.jpg"
+            alt="Sports car rental"
+            class="hero-slide"
+        >
+
+        <img
+            src="images/car4.jpg"
+            alt="Premium vehicle rental"
+            class="hero-slide"
+        >
+
+    </div>
+
+    <!-- Slide indicators -->
+    <div class="slider-dots">
+
+        <button class="dot active" data-slide="0" aria-label="Show vehicle 1"></button>
+
+        <button class="dot" data-slide="1" aria-label="Show vehicle 2"></button>
+
+        <button class="dot" data-slide="2" aria-label="Show vehicle 3"></button>
+
+        <button class="dot" data-slide="3" aria-label="Show vehicle 4"></button>
+
+    </div>
+
+</div>
+
+        </section>
+ 
+
+     <!-- Featured Vehicles -->
+<section class="featured" id="featured-cars">
+
+    <div class="featured-header">
+
+        <div class="featured-title">
+            <p>OUR COLLECTION</p>
+            <h2>Featured Vehicles</h2>
+        </div>
+
+        <a href="cars.html" class="see-all">
+            See All <span>→</span>
+        </a>
+
+    </div>
+
+
+    <div class="car-grid" id="featuredCars">
+
+        <p style="text-align:center;color:#888;padding:40px">Loading featured vehicles…</p>
+
+    </div>
+
+</section>
+
+        <!-- Why Fast Cars -->
+        <section class="why-us">
+
+            <div>
+
+                <p class="section-label">
+                    WHY FAST CARS?
+                </p>
+
+                <h2>
+                    A simpler way to rent your next car.
+                </h2>
+
+            </div>
+
+            <div class="features">
+
+                <div>
+                    <h3>01</h3>
+                    <h4>Easy Booking</h4>
+                    <p>
+                        Find and book your vehicle with a simple process.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>02</h3>
+                    <h4>Quality Vehicles</h4>
+                    <p>
+                        Browse a collection of vehicles available for rental.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>03</h3>
+                    <h4>Reliable Service</h4>
+                    <p>
+                        Manage your bookings from your account.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        
+<!-- Customer Testimonials -->
+<section class="testimonials" id="testimonials">
+    <div class="testimonials-header">
+        <p class="section-label">CUSTOMER FEEDBACK</p>
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences shared by our FAST CARS customers.</p>
+    </div>
+
+    <div class="testimonial-grid" id="testimonialGrid">
+        <p id="testimonialLoading">Loading customer feedback...</p>
+    </div>
+
+
+<div class="testimonial-action" id="testimonialAction">
+    <a href="login.html" class="primary-btn" id="testimonialLoginLink">
+        Log In to Share Your Experience
+    </a>
+</div>
+
+<form id="testimonialForm" class="testimonial-form" hidden>
+    <h3>Share Your Experience</h3>
+    <p>Your feedback helps us improve FAST CARS.</p>
+
+    <label for="testimonialMessage">Your testimonial</label>
+    <textarea
+        id="testimonialMessage"
+        name="message"
+        rows="5"
+        maxlength="1000"
+        placeholder="Tell us about your experience..."
+        required
+    ></textarea>
+
+    <div class="testimonial-form-footer">
+        <small id="testimonialCharCount">0 / 1000 characters</small>
+        <button type="submit" class="primary-btn" id="testimonialSubmit">
+            Submit Testimonial
+        </button>
+    </div>
+
+    <p id="testimonialFormStatus" role="status" aria-live="polite"></p>
+</form>
+
+</section>
+
+
+    </main>
+
+
+   
+<!-- Footer -->
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <div class="logo">
+                FAST<span>CARS</span>
+            </div>
+
+            <p>
+                Premium vehicles. Simple bookings.
+                A better way to travel.
+            </p>
+        </div>
+
+        <div class="footer-newsletter">
+            <h3>Stay in the Fast Lane</h3>
+            <p>Subscribe for FAST CARS updates and announcements.</p>
+
+            <form id="subscribeForm" class="subscribe-form">
+                <label class="visually-hidden" for="subscriberEmail">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="subscriberEmail"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <button type="submit" id="subscribeButton">
+                    Subscribe <span>→</span>
+                </button>
+            </form>
+
+            <p id="subscribeStatus" role="status" aria-live="polite"></p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FAST CARS. All rights reserved.</p>
+        <p>Driven by comfort. Built for the journey.</p>
+    </div>
+
+</footer>
+
+
+    <script src="script.js"></script>
+    <script src="navbar.js"></script>
+    <script>
+    // Load featured cars from the API so links use the correct vehicleId
+    (async () => {
+        const grid = document.getElementById("featuredCars");
+        if (!grid) return;
+        try {
+            const res = await fetch("http://127.0.0.1:8001/api/vehicles/");
+            if (!res.ok) throw new Error("API error");
+            const data = await res.json();
+            const vehicles = (data.vehicles || []).slice(0, 3);
+            if (!vehicles.length) { grid.innerHTML = "<p style='text-align:center;color:#888;padding:40px'>No vehicles available.</p>"; return; }
+            grid.innerHTML = vehicles.map(v => {
+                const tag = v.vehicle_type ? `<span class="car-tag">${v.vehicle_type.toUpperCase()}</span>` : "";
+                const img = v.image_url ? v.image_url : "";
+                const specs = [v.transmission, v.seats ? v.seats + " Seats" : ""].filter(Boolean).join(' <span>&bull;</span> ');
+                return `<article class="car-card"><div class="car-image">${img ? `<img src="${img}" alt="${v.name}" loading="lazy">` : ""}${tag}</div><div class="car-info"><h3>${v.name}</h3><p class="car-specs">${specs}</p><div class="car-bottom"><strong>&#8358;${Number(v.price_per_day).toLocaleString("en-NG")}<span>/day</span></strong><a href="car-details.html?vehicleId=${v.id}">View Details &rarr;</a></div></div></article>`;
+            }).join("");
+        } catch (e) {
+            console.error("Could not load featured cars:", e);
+            grid.innerHTML = "<p style='text-align:center;color:#888;padding:40px'>Unable to load vehicles. Please try again later.</p>";
+        }
+    })();
+    </script>
+
+</body>
+</html>

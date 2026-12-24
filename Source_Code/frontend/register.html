@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAST CARS | Create Account</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Simple logo only (no main navbar on auth pages) -->
+    <a href="index.html" style="display:inline-block;padding:24px 28px;text-decoration:none;font-size:24px;font-weight:900;letter-spacing:-1px;color:#fff;">FAST<span style="color:#d8ff00;">CARS</span></a>
+
+
+    <!-- =========================================
+         REGISTER
+    ========================================= -->
+
+    <main class="auth-page">
+
+        <section class="auth-container">
+
+            <div class="auth-heading">
+
+                <p class="details-label">
+                    FAST CARS ACCOUNT
+                </p>
+
+                <h1>
+                    Create your account.
+                </h1>
+
+                <p>
+                    Join FAST CARS and manage your
+                    rentals from one place.
+                </p>
+
+            </div>
+
+
+            <form class="auth-form" id="registerForm">
+
+                <div class="auth-field">
+
+                    <label for="registerName">
+                        FULL NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="registerEmail">
+                        EMAIL ADDRESS
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="registerPhone">
+                        PHONE NUMBER
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="registerPhone"
+                        placeholder="+234 800 000 0000"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="registerPassword">
+                        PASSWORD
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="registerConfirmPassword">
+                        CONFIRM PASSWORD
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registerConfirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-submit-btn"
+                >
+                    Create Account
+                    <span>→</span>
+                </button>
+
+
+                <p class="auth-switch">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="logo">
+            FAST<span>CARS</span>
+        </div>
+
+        <p>
+            © 2026 FAST CARS. All rights reserved.
+        </p>
+
+    </footer>
+
+<!-- Custom Alert -->
+<div class="custom-alert-overlay" id="customAlert">
+    <div class="custom-alert">
+        <div class="alert-icon">!</div>
+
+        <div class="alert-content">
+            <p class="alert-label">ACCOUNT NOTICE</p>
+            <h3 id="alertTitle">Check your details</h3>
+            <p id="alertMessage">Please check the information you entered.</p>
+        </div>
+
+        <button type="button" class="alert-close" id="alertClose">
+            ×
+        </button>
+    </div>
+</div>
+
+    <!-- Custom Alert -->
+    <div class="custom-alert-overlay" id="customAlert">
+        <div class="custom-alert">
+
+            <div class="alert-icon">!</div>
+
+            <div class="alert-content">
+                <p class="alert-label">ACCOUNT NOTICE</p>
+
+                <h3 id="alertTitle">
+                    Check your details
+                </h3>
+
+                <p id="alertMessage">
+                    Please check the information you entered.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="alert-close"
+                id="alertClose"
+            >
+                ×
+            </button>
+
+        </div>
+    </div>
+
+
+   <!-- REGISTER SCRIPT -->
+
+
+
+<script>
+const registerForm = document.getElementById("registerForm");
+const customAlert = document.getElementById("customAlert");
+const alertTitle = document.getElementById("alertTitle");
+const alertMessage = document.getElementById("alertMessage");
+const alertClose = document.getElementById("alertClose");
+function showRegisterAlert(title, message) {
+    if (!customAlert || !alertTitle || !alertMessage) { window.alert(message); return; }
+    alertTitle.textContent = title;
+    alertMessage.textContent = message;
+    customAlert.classList.add("active");
+}
+if (alertClose) alertClose.addEventListener("click", () => customAlert.classList.remove("active"));
+if (registerForm) registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("registerPhone").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("registerConfirmPassword").value;
+    if (!name || !email || !phone || !password || !confirmPassword) return showRegisterAlert("Missing details", "Please complete every field.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showRegisterAlert("Invalid email", "Enter a valid email address.");
+    if (password.length < 8) return showRegisterAlert("Password too short", "Use at least 8 characters.");
+    if (password !== confirmPassword) return showRegisterAlert("Passwords do not match", "Please make both password fields match.");
+    const button = registerForm.querySelector('[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+        const base = "http://127.0.0.1:8001/api/accounts";
+        const csrfResponse = await fetch(`${base}/csrf/`, { credentials: "include" });
+        if (!csrfResponse.ok) throw new Error("Could not connect to Django. Make sure the backend is running on port 8001.");
+        const csrfData = await csrfResponse.json();
+        const response = await fetch(`${base}/register/`, {
+            method: "POST", credentials: "include",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrfData.csrfToken },
+            body: JSON.stringify({ full_name: name, email, phone, password })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Registration failed.");
+        showRegisterAlert("Account created", "Your account was created. You can now log in with this email and password.");
+        window.setTimeout(() => { window.location.href = "login.html"; }, 1200);
+    } catch (error) {
+        console.error("FAST CARS registration error:", error);
+        showRegisterAlert("Registration failed", error.message || "Please try again.");
+    } finally { if (button) button.disabled = false; }
+});
+</script>
+
+
+
+
+
+</body>
+
+</html>

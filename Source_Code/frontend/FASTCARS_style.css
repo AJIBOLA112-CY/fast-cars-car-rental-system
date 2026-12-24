@@ -1,0 +1,2072 @@
+/* ================================
+
+   FAST CARS - GLOBAL STYLES
+
+================================ */
+
+
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #0a0a0a;
+
+    color: #ffffff;
+
+    line-height: 1.6;
+
+}
+
+
+
+
+
+/* ================================
+
+   NAVIGATION
+
+================================ */
+
+
+
+.navbar {
+
+    width: 100%;
+
+    padding: 25px 7%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: #0a0a0a;
+
+}
+
+
+
+.logo {
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+
+.logo span {
+
+    color: #d8ff00;
+
+}
+
+
+
+.navbar nav {
+
+    display: flex;
+
+    gap: 35px;
+
+}
+
+
+
+.navbar nav a {
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+
+}
+
+
+
+.navbar nav a:hover {
+
+    color: #d8ff00;
+
+}
+
+
+
+.login-btn {
+
+    color: #0a0a0a;
+
+    background: #d8ff00;
+
+    text-decoration: none;
+
+    padding: 10px 22px;
+
+    border-radius: 4px;
+
+    font-weight: 700;
+
+    transition: 0.3s;
+
+}
+
+
+
+.login-btn:hover {
+
+    transform: translateY(-2px);
+
+}
+
+
+
+
+
+/* ================================
+
+   HERO
+
+================================ */
+
+
+
+.hero {
+
+    min-height: 650px;
+
+    padding: 70px 7%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+}
+
+
+
+.hero-content {
+
+    width: 50%;
+
+}
+
+
+
+.hero-small-text {
+
+    color: #d8ff00;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+.hero h1 {
+
+    font-size: clamp(50px, 6vw, 85px);
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+.hero h1 span {
+
+    display: block;
+
+    color: #d8ff00;
+
+}
+
+
+
+.hero-description {
+
+    max-width: 500px;
+
+    color: #a8a8a8;
+
+    font-size: 17px;
+
+    margin-bottom: 35px;
+
+}
+
+
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+}
+
+
+
+.primary-btn,
+
+.secondary-btn {
+
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    transition: 0.3s;
+
+}
+
+
+
+.primary-btn {
+
+    background: #d8ff00;
+
+    color: #0a0a0a;
+
+}
+
+
+
+.primary-btn:hover {
+
+    transform: translateY(-3px);
+
+}
+
+
+
+.secondary-btn {
+
+    border: 1px solid #555;
+
+    color: #ffffff;
+
+}
+
+
+
+.secondary-btn:hover {
+
+    border-color: #d8ff00;
+
+    color: #d8ff00;
+
+}
+
+
+
+
+
+/* ================================
+
+   HERO CAR
+
+================================ */
+
+
+
+.hero-car {
+
+    width: 45%;
+
+    height: 400px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+}
+
+
+
+.car-glow {
+
+    width: 350px;
+
+    height: 350px;
+
+    background: #d8ff00;
+
+    opacity: 0.08;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    filter: blur(80px);
+
+}
+
+
+
+.car-placeholder {
+
+    font-size: 220px;
+
+    position: relative;
+
+    animation: floatCar 4s ease-in-out infinite;
+
+}
+
+
+
+@keyframes floatCar {
+
+
+
+    0%,
+
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+
+
+    50% {
+
+        transform: translateY(-12px);
+
+    }
+
+}
+
+
+
+
+
+/* ================================
+
+   FEATURED VEHICLES
+
+================================ */
+
+
+
+.featured {
+
+    padding: 100px 7%;
+
+    background: #111111;
+
+}
+
+
+
+.section-heading {
+
+    margin-bottom: 50px;
+
+}
+
+
+
+.section-heading p,
+
+.section-label {
+
+    color: #d8ff00;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    font-weight: 700;
+
+}
+
+
+
+.section-heading h2,
+
+.why-us h2 {
+
+    font-size: 45px;
+
+    margin-top: 10px;
+
+}
+
+
+
+.car-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+
+.car-card {
+
+    background: #181818;
+
+    border: 1px solid #292929;
+
+    transition: 0.35s;
+
+}
+
+
+
+.car-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #d8ff00;
+
+}
+
+
+
+.car-image {
+
+    height: 220px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 100px;
+
+    background: #202020;
+
+}
+
+
+
+.car-info {
+
+    padding: 25px;
+
+}
+
+
+
+.car-info h3 {
+
+    font-size: 22px;
+
+}
+
+
+
+.car-info p {
+
+    color: #888888;
+
+    margin: 7px 0 20px;
+
+}
+
+
+
+.car-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+
+.car-bottom strong {
+
+    color: #d8ff00;
+
+}
+
+
+
+.car-bottom a {
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+}
+
+
+
+
+
+/* ================================
+
+   WHY US
+
+================================ */
+
+
+
+.why-us {
+
+    padding: 100px 7%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 2fr;
+
+    gap: 80px;
+
+}
+
+
+
+.features {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+
+
+.features h3 {
+
+    color: #d8ff00;
+
+    font-size: 18px;
+
+}
+
+
+
+.features h4 {
+
+    margin: 10px 0;
+
+    font-size: 20px;
+
+}
+
+
+
+.features p {
+
+    color: #888888;
+
+    font-size: 14px;
+
+}
+
+
+
+
+
+/* ================================
+
+   FOOTER
+
+================================ */
+
+
+
+footer {
+
+    padding: 35px 7%;
+
+    border-top: 1px solid #222222;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+
+footer p {
+
+    color: #777777;
+
+    font-size: 13px;
+
+}
+
+
+
+
+
+/* ================================
+
+   RESPONSIVE DESIGN
+
+================================ */
+
+
+
+@media (max-width: 900px) {
+
+
+
+    .navbar nav {
+
+        display: none;
+
+    }
+
+
+
+    .hero {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+
+    .hero-content {
+
+        width: 100%;
+
+    }
+
+
+
+    .hero-description {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+
+
+    .hero-buttons {
+
+        justify-content: center;
+
+    }
+
+
+
+    .hero-car {
+
+        width: 100%;
+
+    }
+
+
+
+    .car-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .why-us {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .features {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    footer {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+}
+
+
+
+/* =========================================
+
+   FAST CARS — DESIGN MOOD V2
+
+   Premium Automotive Experience
+
+========================================= */
+
+
+
+
+
+/* -----------------------------------------
+
+   PAGE ATMOSPHERE
+
+\----------------------------------------- */
+
+
+
+body {
+
+    background:
+
+        radial-gradient(
+
+            circle at 80% 20%,
+
+            rgba(216, 255, 0, 0.035),
+
+            transparent 28%
+
+        ),
+
+        #080808;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   NAVBAR
+
+\----------------------------------------- */
+
+
+
+.navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+
+
+    background: rgba(8, 8, 8, 0.88);
+
+    backdrop-filter: blur(14px);
+
+
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+
+
+    transition: 0.3s ease;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   LOGO
+
+\----------------------------------------- */
+
+
+
+.logo {
+
+    transition: transform 0.3s ease;
+
+}
+
+
+
+.logo:hover {
+
+    transform: translateX(3px);
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   HERO
+
+\----------------------------------------- */
+
+
+
+.hero {
+
+    position: relative;
+
+    min-height: 680px;
+
+}
+
+
+
+
+
+/* Decorative background glow */
+
+
+
+.hero::before {
+
+    content: "";
+
+
+
+    position: absolute;
+
+
+
+    width: 500px;
+
+    height: 500px;
+
+
+
+    right: 5%;
+
+    top: 10%;
+
+
+
+    background: rgba(216, 255, 0, 0.04);
+
+
+
+    border-radius: 50%;
+
+
+
+    filter: blur(100px);
+
+
+
+    pointer-events: none;
+
+}
+
+
+
+
+
+/* Hero content animation */
+
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+
+
+    animation: heroContentIn 1s ease forwards;
+
+}
+
+
+
+@keyframes heroContentIn {
+
+
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+
+
+}
+
+
+
+
+
+/* Hero heading */
+
+
+
+.hero h1 {
+
+    letter-spacing: -3px;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   HERO CAR
+
+\----------------------------------------- */
+
+
+
+.hero-car {
+
+    position: relative;
+
+
+
+    animation: heroCarIn 1.2s ease forwards;
+
+}
+
+
+
+@keyframes heroCarIn {
+
+
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(50px);
+
+    }
+
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+
+
+}
+
+
+
+
+
+/* Car glow */
+
+
+
+.car-glow {
+
+    animation: glowPulse 4s ease-in-out infinite;
+
+}
+
+
+
+@keyframes glowPulse {
+
+
+
+    0%,
+
+    100% {
+
+        opacity: 0.06;
+
+        transform: scale(1);
+
+    }
+
+
+
+    50% {
+
+        opacity: 0.12;
+
+        transform: scale(1.15);
+
+    }
+
+
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   BUTTONS
+
+\----------------------------------------- */
+
+
+
+.primary-btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+
+.primary-btn::after {
+
+    content: "";
+
+
+
+    position: absolute;
+
+
+
+    top: 0;
+
+    left: -100%;
+
+
+
+    width: 100%;
+
+    height: 100%;
+
+
+
+    background: rgba(255, 255, 255, 0.18);
+
+
+
+    transition: 0.4s ease;
+
+}
+
+
+
+.primary-btn:hover::after {
+
+    left: 100%;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   FEATURED SECTION
+
+\----------------------------------------- */
+
+
+
+.featured {
+
+    position: relative;
+
+}
+
+
+
+
+
+/* Section heading reveal */
+
+
+
+.section-heading {
+
+    animation: sectionReveal 0.8s ease forwards;
+
+}
+
+
+
+@keyframes sectionReveal {
+
+
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   CAR CARDS
+
+\----------------------------------------- */
+
+
+
+.car-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+
+
+    transform: translateY(0);
+
+
+
+    transition:
+
+        transform 0.35s ease,
+
+        border-color 0.35s ease,
+
+        background 0.35s ease;
+
+}
+
+
+
+
+
+/* Top accent line */
+
+
+
+.car-card::before {
+
+    content: "";
+
+
+
+    position: absolute;
+
+
+
+    top: 0;
+
+    left: 0;
+
+
+
+    width: 0%;
+
+    height: 2px;
+
+
+
+    background: #d8ff00;
+
+
+
+    transition: width 0.4s ease;
+
+
+
+    z-index: 2;
+
+}
+
+
+
+.car-card:hover::before {
+
+    width: 100%;
+
+}
+
+
+
+
+
+/* Card hover */
+
+
+
+.car-card:hover {
+
+
+
+    transform: translateY(-10px);
+
+
+
+    background: #1b1b1b;
+
+
+
+    border-color: rgba(216, 255, 0, 0.5);
+
+
+
+    box-shadow:
+
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   CAR IMAGE
+
+\----------------------------------------- */
+
+
+
+.car-image {
+
+    position: relative;
+
+
+
+    overflow: hidden;
+
+
+
+    transition: background 0.4s ease;
+
+}
+
+
+
+.car-card:hover .car-image {
+
+    background: #242424;
+
+}
+
+
+
+
+
+/* Car itself */
+
+
+
+.car-image {
+
+    transition: transform 0.5s ease;
+
+}
+
+
+
+.car-card:hover .car-image {
+
+    transform: scale(1.02);
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   CAR INFORMATION
+
+\----------------------------------------- */
+
+
+
+.car-info h3 {
+
+    transition: color 0.3s ease;
+
+}
+
+
+
+.car-card:hover .car-info h3 {
+
+    color: #d8ff00;
+
+}
+
+
+
+.car-bottom a {
+
+    transition:
+
+        color 0.3s ease,
+
+        transform 0.3s ease;
+
+}
+
+
+
+.car-bottom a:hover {
+
+    color: #d8ff00;
+
+    transform: translateX(4px);
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   WHY FAST CARS
+
+\----------------------------------------- */
+
+
+
+.why-us {
+
+    position: relative;
+
+
+
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+
+}
+
+
+
+
+
+/* Feature items */
+
+
+
+.features > div {
+
+    padding: 20px;
+
+
+
+    border-left: 1px solid #252525;
+
+
+
+    transition:
+
+        border-color 0.3s ease,
+
+        transform 0.3s ease;
+
+}
+
+
+
+.features > div:hover {
+
+    border-color: #d8ff00;
+
+    transform: translateY(-5px);
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   FOOTER
+
+\----------------------------------------- */
+
+
+
+footer {
+
+    background: #080808;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   SELECTION
+
+\----------------------------------------- */
+
+
+
+::selection {
+
+    background: #d8ff00;
+
+    color: #080808;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   SMOOTH SCROLL
+
+\----------------------------------------- */
+
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   REDUCED MOTION
+
+\----------------------------------------- */
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+
+
+    *,
+
+    *::before,
+
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+
+
+}
+
+/* -----------------------------------------
+
+   HERO VEHICLE SLIDESHOW
+
+\----------------------------------------- */
+
+
+
+.hero-car {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 650px;
+
+    height: 420px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+/* Vehicle image container */
+
+.hero-slider {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+/* Individual vehicle images */
+
+.hero-slide {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+
+
+    opacity: 0;
+
+    transform: scale(0.96);
+
+
+
+    transition:
+
+        opacity 1s ease,
+
+        transform 1.2s ease;
+
+
+
+    pointer-events: none;
+
+}
+
+
+
+/* Currently visible vehicle */
+
+.hero-slide.active {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+}
+
+
+
+/* Slide indicators */
+
+.slider-dots {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    left: 50%;
+
+
+
+    transform: translateX(-50%);
+
+
+
+    display: flex;
+
+    gap: 8px;
+
+
+
+    z-index: 10;
+
+}
+
+
+
+/* Individual dot */
+
+.dot {
+
+    width: 8px;
+
+    height: 8px;
+
+
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+
+
+    background: #555;
+
+
+
+    cursor: pointer;
+
+
+
+    transition:
+
+        width 0.3s ease,
+
+        background 0.3s ease;
+
+}
+
+
+
+/* Active dot */
+
+.dot.active {
+
+    width: 24px;
+
+    border-radius: 10px;
+
+    background: #d8ff00;
+
+}
+
+
+
+/* Pause slideshow visual while hovering */
+
+.hero-car:hover .hero-slide.active {
+
+    transform: scale(1.02);
+
+}
+
+
+
+
+
+/* -----------------------------------------
+
+   HERO NAVBAR SPACING FIX
+
+\----------------------------------------- */
+
+
+
+.hero {
+
+    padding-top: 140px;
+
+}
+
+
+
+
+
+
+
+/* =========================================
+   FASTCARS MOBILE HOME LAYOUT
+   Desktop design remains unchanged.
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* -----------------------------------------
+       MOBILE NAVIGATION
+    ----------------------------------------- */
+
+    .navbar {
+        padding: 18px 20px;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    .login-btn {
+        display: none;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE HERO
+    ----------------------------------------- */
+
+    .hero {
+        min-height: auto;
+        padding: 55px 20px 30px;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+    }
+
+    .hero-content {
+        width: 100%;
+        text-align: left;
+    }
+
+    .hero-small-text {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        margin-bottom: 14px;
+    }
+
+    .hero h1 {
+        font-size: clamp(44px, 13vw, 58px);
+        line-height: 0.95;
+        letter-spacing: -2px;
+        margin-bottom: 18px;
+    }
+
+    .hero-description {
+        max-width: 340px;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE HERO BUTTONS
+    ----------------------------------------- */
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        gap: 10px;
+        margin-top: 0;
+        justify-content: flex-start;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 13px 20px;
+        font-size: 14px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE VEHICLE SLIDESHOW
+    ----------------------------------------- */
+
+    .hero-car {
+        width: 100%;
+        max-width: none;
+        height: 285px;
+        margin-top: 15px;
+    }
+
+    .hero-slider {
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-slide {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .slider-dots {
+        bottom: 2px;
+        gap: 7px;
+    }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .dot.active {
+        width: 22px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE FEATURED VEHICLES
+       Two-column layout from the reference.
+    ----------------------------------------- */
+
+    .featured {
+        padding: 55px 20px 65px;
+        background: #080808;
+    }
+
+    .section-heading {
+        margin-bottom: 24px;
+    }
+
+    .section-heading p,
+    .section-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #d8ff00;
+        font-weight: 700;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+        line-height: 1.1;
+        margin-top: 7px;
+    }
+
+    .car-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .car-card {
+        min-width: 0;
+        background: #111111;
+        border: 1px solid #292929;
+        overflow: hidden;
+    }
+
+    .car-image {
+        height: 125px;
+        background: #181818;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .car-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .car-info {
+        padding: 12px;
+    }
+
+    .car-info h3 {
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .car-info p {
+        font-size: 11px;
+        line-height: 1.4;
+        margin: 5px 0 10px;
+    }
+
+    .car-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .car-bottom strong {
+        font-size: 12px;
+        color: #d8ff00;
+        white-space: nowrap;
+    }
+
+    .car-bottom a {
+        font-size: 11px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE WHY US
+    ----------------------------------------- */
+
+    .why-us {
+        padding: 70px 20px;
+        display: block;
+    }
+
+    .why-us h2 {
+        font-size: 32px;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .features > div {
+        padding: 18px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE FOOTER
+    ----------------------------------------- */
+
+    footer {
+        padding: 28px 20px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .hero {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-car {
+        height: 255px;
+    }
+
+    .featured {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .car-grid {
+        gap: 8px;
+    }
+
+    .car-image {
+        height: 110px;
+    }
+
+    .car-info {
+        padding: 10px;
+    }
+
+    .car-info h3 {
+        font-size: 14px;
+    }
+
+    .car-info p {
+        font-size: 10px;
+    }
+
+    .car-bottom strong {
+        font-size: 11px;
+    }
+}

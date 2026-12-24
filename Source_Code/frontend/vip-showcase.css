@@ -1,0 +1,38 @@
+body {
+    background: #050505;
+    color: white;
+}
+
+.vip-navbar {
+    background: #111;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+}
+
+.vip-logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.vip-logo span {
+    color: #d8ff00;
+}
+
+.vip-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.vip-nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.vip-content h1 {
+    color: #d8ff00;
+} 
