@@ -84,7 +84,13 @@ python manage.py runserver
 ```
 
 Open `http://127.0.0.1:8000/` in your browser.
+## Project Preview
 
+### Homepage
+![FAST CARS Homepage](Documentation/Screenshots/01_home_hero.png)
+
+### Featured Vehicles
+![Featured Vehicles](Documentation/Screenshots/02_featured_vehicles.png)
 ## Documentation
 
 For more information, see the `Documentation/` folder, which contains the project report and technical documentation.
